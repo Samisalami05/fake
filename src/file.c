@@ -192,12 +192,10 @@ bool file_last_modified(const char* path, TimeStamp* out) {
 bool remove_file(const char* path) {
 #ifdef _WIN32
 	if (!DeleteFileA(path)) {
-		log_perror("Failed to remove file '%s'", path);
 		return false;
 	}
 #else
 	if (unlink(path) != 0) {
-		log_perror("Failed to remove file '%s'", path);
 		return false;
 	}
 #endif
@@ -207,12 +205,10 @@ bool remove_file(const char* path) {
 bool remove_dir(const char* path) {
 #ifdef _WIN32
 	if (!RemoveDirectoryA(path)) {
-		log_perror("Failed to remove directory '%s'", path);
 		return false;
 	}
 #else
 	if (rmdir(path) != 0) {
-		log_perror("Failed to remove directory '%s'", path);
 		return false;
 	}
 #endif
