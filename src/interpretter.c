@@ -6,10 +6,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <wingdi.h>
 
 #ifdef _WIN32
 #include <windows.h>
+#include <wingdi.h> // TODO: is this include needed
 #else
 #include <sys/stat.h>
 #include <sys/wait.h>

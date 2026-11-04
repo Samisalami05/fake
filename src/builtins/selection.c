@@ -6,7 +6,7 @@
 
 #ifndef _WIN32
 #include <ncurses.h>
-
+#include <string.h>
 
 #define SCROLL_PADDING 4
 
