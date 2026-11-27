@@ -308,8 +308,6 @@ bool file_exists(const char* path) {
 	// Retrieved 2026-11-27, License - CC BY-SA 3.0
 
 	DWORD attrib = GetFileAttributes(path);
-
-	return (attrib != INVALID_FILE_ATTRIBUTES && 
-			!(attrib & FILE_ATTRIBUTE_DIRECTORY));
+	return attrib != INVALID_FILE_ATTRIBUTES;
 #endif
 }
