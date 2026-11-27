@@ -13,6 +13,7 @@ int exec_builtin(const char* name, arraylist* args, int count, arraylist* out) {
 	else if (strcmp(name, "arch") == 0)      return builtin_arch(args, count, out);
 	else if (strcmp(name, "env") == 0)       return builtin_env(args, count, out);
 	else if (strcmp(name, "find") == 0)      return builtin_find(args, count, out);
+	else if (strcmp(name, "readdir") == 0)   return builtin_readdir(args, count, out);
 	else if (strcmp(name, "echo") == 0)      return builtin_echo(args, count, out);
 	else if (strcmp(name, "concat") == 0)    return builtin_concat(args, count, out);
 	else if (strcmp(name, "repeat") == 0)    return builtin_repeat(args, count, out);
