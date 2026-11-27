@@ -67,4 +67,6 @@ bool close_dir(Dir* dir);
 bool entry_is_dir(DirEntry* entry);
 char* entry_name(DirEntry* entry);
 
+bool file_exists(const char* path);
+
 #endif

@@ -298,3 +298,18 @@ char* entry_name(DirEntry* entry) {
 	return entry->cFileName;
 #endif
 }
+
+bool file_exists(const char* path) {
+#ifndef _WIN32
+	return access(path, F_OK) == 0;
+#else
+	// Source - https://stackoverflow.com/a/6218445
+	// Posted by retrodrone, modified by community. See post 'Timeline' for change history
+	// Retrieved 2026-11-27, License - CC BY-SA 3.0
+
+	DWORD attrib = GetFileAttributes(path);
+
+	return (attrib != INVALID_FILE_ATTRIBUTES && 
+			!(attrib & FILE_ATTRIBUTE_DIRECTORY));
+#endif
+}

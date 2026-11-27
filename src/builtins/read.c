@@ -14,7 +14,7 @@ int builtin_read(arraylist* args, int count, arraylist* out) {
 		return BUILTIN_ERROR;
 	}
 	
-	foreach(char*, arg, args[0]) {
+	foreach (char*, arg, args[0]) {
 		cache_read(*arg, out);
 	}
 
